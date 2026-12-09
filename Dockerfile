@@ -12,7 +12,7 @@ RUN npm run build
 FROM php:8.3-apache
 
 RUN apt-get update && apt-get install -y \
-    git unzip libzip-dev \
+    ca-certificates git unzip libzip-dev \
     && docker-php-ext-install pdo_mysql mbstring bcmath \
     && a2enmod rewrite \
     && apt-get clean \
